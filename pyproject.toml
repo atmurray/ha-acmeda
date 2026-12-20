@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ha-acmeda"
-version = "0.5.2"
+version = "0.6.0"
 authors = [
   { name="Alan Murray", email="pypi@atmurray.net" },
 ]
@@ -28,7 +28,7 @@ Homepage = "https://github.com/atmurray/ha-acmeda"
 Issues = "https://github.com/atmurray/ha-acmeda/issues"
 
 [tool.bumpver]
-current_version = "0.5.2"
+current_version = "0.6.0"
 version_pattern = "MAJOR.MINOR.PATCH"
 commit_message  = "Bump version {old_version} -> {new_version}"
 commit          = true
@@ -40,6 +40,6 @@ push            = false
     'current_version = "{version}"',
     'version = "{version}"',
 ]
-"custom_components\acmeda\manifest.json" = [
+"custom_components\\acmeda\\manifest.json" = [
     "{version}"
 ]
