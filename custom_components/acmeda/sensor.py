@@ -64,6 +64,7 @@ class AcmedaBatteryVoltage(AcmedaEntity, SensorEntity):
 
     _attr_device_class = SensorDeviceClass.VOLTAGE
     _attr_native_unit_of_measurement = UnitOfElectricPotential.VOLT
+    _attr_suggested_display_precision = 2
 
 
     @property
