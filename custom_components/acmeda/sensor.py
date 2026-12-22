@@ -63,6 +63,12 @@ class AcmedaBatteryVoltage(AcmedaEntity, SensorEntity):
     _attr_device_class = SensorDeviceClass.VOLTAGE
     _attr_native_unit_of_measurement = UnitOfElectricPotential.VOLT
 
+
+    @property
+    @override
+    def unique_id(self) -> str:
+        return f"{self.roller.id}_battery_voltage"
+
     @property
     @override
     def native_value(self) -> float | None:
