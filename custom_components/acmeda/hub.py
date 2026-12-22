@@ -55,9 +55,9 @@ class PulseHub:
             "ack_timeout": opts.get(
                 CONF_ACK_TIMEOUT, HUB_OPTION_DEFAULTS[CONF_ACK_TIMEOUT]
             ),
-            "ack_retries": opts.get(
+            "ack_retries": int(opts.get(
                 CONF_ACK_RETRIES, HUB_OPTION_DEFAULTS[CONF_ACK_RETRIES]
-            ),
+            )),
             "ack_retry_backoff": opts.get(
                 CONF_ACK_RETRY_BACKOFF, HUB_OPTION_DEFAULTS[CONF_ACK_RETRY_BACKOFF]
             ),
@@ -68,15 +68,15 @@ class PulseHub:
                 CONF_HEALTH_RESPONSE_TIMEOUT,
                 HUB_OPTION_DEFAULTS[CONF_HEALTH_RESPONSE_TIMEOUT],
             ),
-            "health_interval": opts.get(
+            "health_interval": int(opts.get(
                 CONF_HEALTH_INTERVAL, HUB_OPTION_DEFAULTS[CONF_HEALTH_INTERVAL]
-            ),
-            "health_retry_min": opts.get(
+            )),
+            "health_retry_min": int(opts.get(
                 CONF_HEALTH_RETRY_MIN, HUB_OPTION_DEFAULTS[CONF_HEALTH_RETRY_MIN]
-            ),
-            "health_retry_max": opts.get(
+            )),
+            "health_retry_max": int(opts.get(
                 CONF_HEALTH_RETRY_MAX, HUB_OPTION_DEFAULTS[CONF_HEALTH_RETRY_MAX]
-            ),
+            )),
         }
 
     async def async_setup(self, tries: int = 0) -> bool:
