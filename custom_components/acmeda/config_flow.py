@@ -85,5 +85,8 @@ class AcmedaOptionsFlowHandler(OptionsFlow):
         opts = self.config_entry.options or {}
         schema = {}
         for key, default in HUB_OPTION_DEFAULTS.items():
-            schema[vol.Optional(key, default=opts.get(key, default))] = vol.Coerce(float)
+            if key in ('ack_retries', 'health_interval', 'health_retry_min', 'health_retry_max'):
+                schema[vol.Optional(key, default=opts.get(key, default))] = vol.Coerce(int)
+            else:
+                schema[vol.Optional(key, default=opts.get(key, default))] = vol.Coerce(float)
         return self.async_show_form(step_id="init", data_schema=vol.Schema(schema))
