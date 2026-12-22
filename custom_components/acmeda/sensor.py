@@ -60,6 +60,8 @@ class AcmedaBattery(AcmedaEntity, SensorEntity):
 class AcmedaBatteryVoltage(AcmedaEntity, SensorEntity):
     """Representation of an Acmeda roller battery voltage sensor."""
 
+    _attr_name = "Battery voltage"
+
     _attr_device_class = SensorDeviceClass.VOLTAGE
     _attr_native_unit_of_measurement = UnitOfElectricPotential.VOLT
 
