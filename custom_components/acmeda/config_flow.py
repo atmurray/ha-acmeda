@@ -68,7 +68,7 @@ class AcmedaFlowHandler(ConfigFlow, domain=DOMAIN):
 
     @staticmethod
     def async_get_options_flow(config_entry):
-        return AcmedaOptionsFlowHandler(config_entry)
+        return AcmedaOptionsFlowHandler()
 
 
 class AcmedaOptionsFlowHandler(OptionsFlow):
