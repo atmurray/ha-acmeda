@@ -3,7 +3,7 @@
 from typing import override
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
-from homeassistant.const import PERCENTAGE, VOLT
+from homeassistant.const import PERCENTAGE, UnitOfElectricPotential
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
@@ -61,7 +61,7 @@ class AcmedaBatteryVoltage(AcmedaEntity, SensorEntity):
     """Representation of an Acmeda roller battery voltage sensor."""
 
     _attr_device_class = SensorDeviceClass.VOLTAGE
-    _attr_native_unit_of_measurement = VOLT
+    _attr_native_unit_of_measurement = UnitOfElectricPotential.VOLT
 
     @property
     @override
