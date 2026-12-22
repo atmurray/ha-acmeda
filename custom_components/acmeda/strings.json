@@ -25,7 +25,17 @@
           "health_retry_min": "Health retry minimum (s)",
           "health_retry_max": "Health retry maximum (s)"
         },
-        "title": "Hub tuning options"
+        "title": "Hub tuning options",
+        "data_description": {
+          "ack_timeout": "Seconds to wait for an acknowledgement from the hub before retrying a command.",
+          "ack_retries": "Number of times to retry a command that times out.",
+          "ack_retry_backoff": "Seconds to wait between acknowledgement retry attempts.",
+          "keepalive_interval": "Seconds between keepalive pings to the hub.",
+          "health_response_timeout": "Seconds to wait for a roller health response.",
+          "health_interval": "Seconds between automatic roller health checks.",
+          "health_retry_min": "Minimum seconds to wait before retrying a failed health check.",
+          "health_retry_max": "Maximum seconds to wait before retrying a failed health check."
+        }
       }
     }
   }
