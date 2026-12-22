@@ -2,7 +2,11 @@
 
 from typing import override
 
-from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
+from homeassistant.components.sensor import (
+    SensorDeviceClass,
+    SensorEntity,
+    SensorStateClass,
+)
 from homeassistant.const import PERCENTAGE, UnitOfElectricPotential
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
@@ -31,7 +35,11 @@ async def async_setup_entry(
             hass, AcmedaBattery, config_entry, current, async_add_entities
         )
         async_add_acmeda_entities(
-            hass, AcmedaBatteryVoltage, config_entry, current_voltage, async_add_entities
+            hass,
+            AcmedaBatteryVoltage,
+            config_entry,
+            current_voltage,
+            async_add_entities,
         )
 
     hub.cleanup_callbacks.append(
@@ -48,6 +56,7 @@ class AcmedaBattery(AcmedaEntity, SensorEntity):
 
     _attr_device_class = SensorDeviceClass.BATTERY
     _attr_native_unit_of_measurement = PERCENTAGE
+    _attr_state_class = SensorStateClass.MEASUREMENT
 
     @property
     @override
@@ -65,7 +74,7 @@ class AcmedaBatteryVoltage(AcmedaEntity, SensorEntity):
     _attr_device_class = SensorDeviceClass.VOLTAGE
     _attr_native_unit_of_measurement = UnitOfElectricPotential.VOLT
     _attr_suggested_display_precision = 2
-
+    _attr_state_class = SensorStateClass.MEASUREMENT
 
     @property
     @override
