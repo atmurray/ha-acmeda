@@ -52,7 +52,7 @@ class AcmedaEntity(entity.Entity):
     def device_info(self) -> dr.DeviceInfo:
         """Return the device info."""
         return dr.DeviceInfo(
-            identifiers={(DOMAIN, self.unique_id)},
+            identifiers={(DOMAIN, str(self.roller.id))},
             manufacturer="Rollease Acmeda",
             name=self.roller.name,
         )
