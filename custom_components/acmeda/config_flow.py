@@ -74,9 +74,6 @@ class AcmedaFlowHandler(ConfigFlow, domain=DOMAIN):
 class AcmedaOptionsFlowHandler(OptionsFlow):
     """Handle Acmeda options."""
 
-    def __init__(self, config_entry) -> None:
-        self.config_entry = config_entry
-
     async def async_step_init(self, user_input=None):
         import voluptuous as vol
 
