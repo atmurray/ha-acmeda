@@ -4,8 +4,7 @@ from typing import Any, override
 
 import aiopulse
 import voluptuous as vol
-
-from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
+from homeassistant.config_entries import ConfigFlow, ConfigFlowResult, OptionsFlow
 from homeassistant.const import CONF_HOST, CONF_ID
 
 from .const import DOMAIN
@@ -66,3 +65,28 @@ class AcmedaFlowHandler(ConfigFlow, domain=DOMAIN):
         """Create the Acmeda Hub entry."""
         await self.async_set_unique_id(hub.id, raise_on_progress=False)
         return self.async_create_entry(title=hub.id or "", data={CONF_HOST: hub.host})
+
+    @staticmethod
+    def async_get_options_flow(config_entry):
+        return AcmedaOptionsFlowHandler(config_entry)
+
+
+class AcmedaOptionsFlowHandler(OptionsFlow):
+    """Handle Acmeda options."""
+
+    def __init__(self, config_entry) -> None:
+        self.config_entry = config_entry
+
+    async def async_step_init(self, user_input=None):
+        import voluptuous as vol
+
+        from .const import HUB_OPTION_DEFAULTS
+
+        if user_input is not None:
+            return self.async_create_entry(title="", data=user_input)
+
+        opts = self.config_entry.options or {}
+        schema = {}
+        for key, default in HUB_OPTION_DEFAULTS.items():
+            schema[vol.Optional(key, default=opts.get(key, default))] = float
+        return self.async_show_form(step_id="init", data_schema=vol.Schema(schema))

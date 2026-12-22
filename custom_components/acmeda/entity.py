@@ -3,9 +3,9 @@
 from typing import override
 
 import aiopulse
-
 from homeassistant.core import callback
-from homeassistant.helpers import device_registry as dr, entity
+from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import entity
 
 from .const import DOMAIN, LOGGER
 

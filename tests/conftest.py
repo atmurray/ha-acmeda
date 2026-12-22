@@ -1,7 +1,6 @@
 """Shared fixtures for Acmeda tests."""
 
 import sys
-from collections.abc import AsyncIterator
 from pathlib import Path
 from unittest.mock import MagicMock
 
@@ -22,6 +21,7 @@ def mock_config_entry() -> MagicMock:
     config_entry.entry_id = "mock-config-entry-id"
     config_entry.domain = DOMAIN
     config_entry.subentries = {}
+    config_entry.options = {}
     return config_entry
 
 
@@ -31,13 +31,13 @@ def mock_roller() -> MagicMock:
     roller = MagicMock()
     roller.id = 1234567890123
     roller.name = "Roller"
+    roller.battery = 50
+    roller.battery_voltage = 11.2
     return roller
 
 
 @pytest_asyncio.fixture
-async def hass(
-    tmp_path: Path, mock_config_entry: MagicMock
-) -> AsyncIterator[HomeAssistant]:
+async def hass(tmp_path: Path, mock_config_entry: MagicMock) -> HomeAssistant:
     """Return a HomeAssistant instance with a real device registry."""
     hass = HomeAssistant(str(tmp_path))
     registry = dr.DeviceRegistry(hass)

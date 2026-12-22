@@ -3,7 +3,8 @@
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers import device_registry as dr, entity_registry as er
+from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import entity_registry as er
 
 from .const import DOMAIN
 from .hub import PulseHub
@@ -28,6 +29,7 @@ async def async_setup_entry(
         return False
 
     config_entry.runtime_data = hub
+    config_entry.add_update_listener(_async_update_options)
     await hass.config_entries.async_forward_entry_setups(config_entry, PLATFORMS)
 
     config_entry.async_create_background_task(
@@ -50,6 +52,10 @@ async def _migrate_unique_ids(hass: HomeAssistant, entry: AcmedaConfigEntry) -> 
             entity_registry.async_update_entity(  # type: ignore[unreachable]
                 reg_entry.entity_id, new_unique_id=str(reg_entry.unique_id)
             )
+
+
+async def _async_update_options(hass: HomeAssistant, entry: AcmedaConfigEntry) -> None:
+    await hass.config_entries.async_reload(entry.entry_id)
 
 
 async def async_unload_entry(

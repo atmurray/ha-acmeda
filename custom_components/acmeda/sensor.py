@@ -51,3 +51,11 @@ class AcmedaBattery(AcmedaEntity, SensorEntity):
         """Return the state of the device."""
         battery: int | None = self.roller.battery
         return battery
+
+    @property
+    @override
+    def extra_state_attributes(self) -> dict[str, object] | None:
+        voltage = getattr(self.roller, "battery_voltage", None)
+        if voltage is None:
+            return None
+        return {"battery_voltage": voltage}

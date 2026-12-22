@@ -1,25 +1,26 @@
+
 """Helper functions for Acmeda Pulse."""
+
 
 from typing import TYPE_CHECKING
 
 from aiopulse import Roller
-
 from homeassistant.config_entries import ConfigEntry
+
+if TYPE_CHECKING:
+    from . import AcmedaConfigEntry
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .const import DOMAIN, LOGGER
 
-if TYPE_CHECKING:
-    from . import AcmedaConfigEntry
-
 
 @callback
 def async_add_acmeda_entities(
     hass: HomeAssistant,
     entity_class: type,
-    config_entry: AcmedaConfigEntry,
+    config_entry: "AcmedaConfigEntry",
     current: set[int],
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:

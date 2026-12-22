@@ -3,13 +3,25 @@
 from collections.abc import Callable
 
 import aiopulse
-
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers import device_registry as dr, entity_registry as er
+from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 
-from .const import ACMEDA_HUB_UPDATE, DOMAIN, LOGGER
+from .const import (
+    ACMEDA_HUB_UPDATE,
+    CONF_ACK_RETRIES,
+    CONF_ACK_RETRY_BACKOFF,
+    CONF_ACK_TIMEOUT,
+    CONF_HEALTH_INTERVAL,
+    CONF_HEALTH_RESPONSE_TIMEOUT,
+    CONF_HEALTH_RETRY_MAX,
+    CONF_HEALTH_RETRY_MIN,
+    CONF_KEEPALIVE_INTERVAL,
+    HUB_OPTION_DEFAULTS,
+    LOGGER,
+)
 from .helpers import update_devices
 
 
@@ -37,9 +49,39 @@ class PulseHub:
         """Return the host of this hub."""
         return self.config_entry.data["host"]  # type: ignore[no-any-return]
 
+    def _hub_kwargs(self):
+        opts = self.config_entry.options or {}
+        return {
+            "ack_timeout": opts.get(
+                CONF_ACK_TIMEOUT, HUB_OPTION_DEFAULTS[CONF_ACK_TIMEOUT]
+            ),
+            "ack_retries": opts.get(
+                CONF_ACK_RETRIES, HUB_OPTION_DEFAULTS[CONF_ACK_RETRIES]
+            ),
+            "ack_retry_backoff": opts.get(
+                CONF_ACK_RETRY_BACKOFF, HUB_OPTION_DEFAULTS[CONF_ACK_RETRY_BACKOFF]
+            ),
+            "keepalive_interval": opts.get(
+                CONF_KEEPALIVE_INTERVAL, HUB_OPTION_DEFAULTS[CONF_KEEPALIVE_INTERVAL]
+            ),
+            "health_response_timeout": opts.get(
+                CONF_HEALTH_RESPONSE_TIMEOUT,
+                HUB_OPTION_DEFAULTS[CONF_HEALTH_RESPONSE_TIMEOUT],
+            ),
+            "health_interval": opts.get(
+                CONF_HEALTH_INTERVAL, HUB_OPTION_DEFAULTS[CONF_HEALTH_INTERVAL]
+            ),
+            "health_retry_min": opts.get(
+                CONF_HEALTH_RETRY_MIN, HUB_OPTION_DEFAULTS[CONF_HEALTH_RETRY_MIN]
+            ),
+            "health_retry_max": opts.get(
+                CONF_HEALTH_RETRY_MAX, HUB_OPTION_DEFAULTS[CONF_HEALTH_RETRY_MAX]
+            ),
+        }
+
     async def async_setup(self, tries: int = 0) -> bool:
         """Set up a hub based on host parameter."""
-        self.api = hub = aiopulse.Hub(self.host)
+        self.api = hub = aiopulse.Hub(self.host, **self._hub_kwargs())
 
         hub.callback_subscribe(self._schedule_update)
 
