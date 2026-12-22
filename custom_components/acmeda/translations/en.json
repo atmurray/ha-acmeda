@@ -1,0 +1,32 @@
+{
+  "config": {
+    "abort": {
+      "no_devices_found": "[%key:common::config_flow::abort::no_devices_found%]"
+    },
+    "step": {
+      "user": {
+        "data": {
+          "id": "Host ID"
+        },
+        "title": "Pick a hub to add"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "ack_timeout": "Acknowledgement timeout (s)",
+          "ack_retries": "Acknowledgement retries",
+          "ack_retry_backoff": "Acknowledgement retry backoff (s)",
+          "keepalive_interval": "Keepalive interval (s)",
+          "health_response_timeout": "Health response timeout (s)",
+          "health_interval": "Health check interval (s)",
+          "health_retry_min": "Health retry minimum (s)",
+          "health_retry_max": "Health retry maximum (s)"
+        },
+        "title": "Hub tuning options"
+      }
+    }
+  }
+}
