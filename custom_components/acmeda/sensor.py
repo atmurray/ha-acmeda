@@ -3,7 +3,7 @@
 from typing import override
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
-from homeassistant.const import PERCENTAGE
+from homeassistant.const import PERCENTAGE, VOLT
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
@@ -23,11 +23,15 @@ async def async_setup_entry(
     hub = config_entry.runtime_data
 
     current: set[int] = set()
+    current_voltage: set[int] = set()
 
     @callback
     def async_add_acmeda_sensors() -> None:
         async_add_acmeda_entities(
             hass, AcmedaBattery, config_entry, current, async_add_entities
+        )
+        async_add_acmeda_entities(
+            hass, AcmedaBatteryVoltage, config_entry, current_voltage, async_add_entities
         )
 
     hub.cleanup_callbacks.append(
@@ -52,10 +56,15 @@ class AcmedaBattery(AcmedaEntity, SensorEntity):
         battery: int | None = self.roller.battery
         return battery
 
+
+class AcmedaBatteryVoltage(AcmedaEntity, SensorEntity):
+    """Representation of an Acmeda roller battery voltage sensor."""
+
+    _attr_device_class = SensorDeviceClass.VOLTAGE
+    _attr_native_unit_of_measurement = VOLT
+
     @property
     @override
-    def extra_state_attributes(self) -> dict[str, object] | None:
-        voltage = getattr(self.roller, "battery_voltage", None)
-        if voltage is None:
-            return None
-        return {"battery_voltage": voltage}
+    def native_value(self) -> float | None:
+        """Return the battery voltage."""
+        return getattr(self.roller, "battery_voltage", None)
